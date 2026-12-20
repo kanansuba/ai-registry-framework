@@ -50,8 +50,7 @@ lane with its drivers and trifecta result, linked tools/models/MCP
 servers, controls, human-oversight tier, logging destination, an
 exact **kill switch** (control, operator, what it stops, propagation
 time), cost center, status, approval date, and **review/expiry
-date** — expired approvals degrade automatically instead of lingering
-as folklore. A ready-made spreadsheet implementing the model ships in
+date** — expired approvals follow the one expiry rule (Green drops to Yellow; Yellow pauses after a ten-business-day grace period; Red stops on its expiry date; exceptions end) instead of lingering as folklore. A ready-made spreadsheet implementing the model ships in
 [`templates/`](templates/).
 
 ## Principles

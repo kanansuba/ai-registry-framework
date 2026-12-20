@@ -33,7 +33,7 @@ example rows).
 | `surface` | Surface | One of the 7 Surfaces (controlled vocabulary, below) |
 | `pattern_ch32` | Surface | Reference-architecture pattern (Chapter 32), if any |
 | `data_classes` | Data | Data classes touched (e.g. customer, personal, code) |
-| `data_tier_ceiling` | Data | Highest tier allowed: Public / Internal / Confidential / Regulated / Secrets |
+| `data_tier_ceiling` | Data | Highest tier allowed: Public / Internal / Confidential / Ordinary customer data / Regulated / Secrets |
 | `residency_retention` | Data | Residency or retention constraints |
 | `risk_tier` | Risk | Regulatory risk tier (e.g. EU AI Act tier) |
 | `lane` | Risk | Green / Yellow / Red |
@@ -50,7 +50,7 @@ example rows).
 | `license_usage_owner` | Money | License or usage owner |
 | `status` | Lifecycle | proposed / pilot / approved / expired / retired |
 | `approval_date` | Lifecycle | Date approved (YYYY-MM-DD) |
-| `review_expiry_date` | Lifecycle | Review/expiry date — expired approvals degrade automatically |
+| `review_expiry_date` | Lifecycle | Review/expiry date — expired approvals follow the one expiry rule: Green drops to Yellow, Yellow pauses after a ten-business-day grace period, Red stops on its expiry date, exceptions end |
 | `pilot_end_date` | Lifecycle | Pilot end date where applicable |
 | `evidence_links` | Evidence | Links to assessment, terms review, eval/red-team results, exceptions |
 | `countries` | Framework extension | Where it operates |
@@ -66,7 +66,7 @@ example rows).
   queried, expired, or retired; a linked entity can.
 - **History is append-only:** lane changes, owner changes, and
   re-reviews are dated entries.
-- **Expiry degrades automatically:** every approval carries
+- **Expiry follows one rule:** Green drops to Yellow, Yellow pauses after a ten-business-day grace period, Red stops on its expiry date, exceptions end; every approval carries
   `review_expiry_date`; orphaned records escalate to `owners_manager`.
 - **Kill switch before approval:** exact control, operator, what it
   stops, propagation time — in the record, not in someone's head.

@@ -30,6 +30,30 @@ The AI Registry Framework defines the minimum a trustworthy AI registry must do,
 5. **Discovery and reconciliation.** The registry connects to the environments where AI actually runs — cloud platforms (AWS, Azure, GCP), AI platforms, and security tools such as Wiz and CrowdStrike — imports what it finds into the BOM, and continuously reconciles *discovered* against *declared*. Anything discovered but not registered is flagged as shadow AI; anything registered but no longer found is flagged for retirement.
 6. **Lifecycle governance.** Registration is the beginning, not the end: status workflow from submission through review, approval and production; evidence attached to the record; periodic re-attestation by the owner; and a retirement path so the registry never fills with ghosts.
 
+## The 7 Surfaces and the record
+
+Every use case is tagged with exactly one of the book's 7 Surfaces,
+which routes it to the right controls and playbook:
+
+- S1 Browser & SaaS AI
+- S2 Developer & API
+- S3 Laptop & local agents
+- S4 SaaS-embedded agents
+- S5 Internal & customer-facing apps
+- S6 Data platforms
+- S7 Models & AI supply chain
+
+The record itself follows the Chapter 33 data model (see
+[SCHEMA.md](SCHEMA.md)): business owner **and technical owner**,
+owner's manager for orphan escalation, data classes and tier ceiling,
+lane with its drivers and trifecta result, linked tools/models/MCP
+servers, controls, human-oversight tier, logging destination, an
+exact **kill switch** (control, operator, what it stops, propagation
+time), cost center, status, approval date, and **review/expiry
+date** — expired approvals degrade automatically instead of lingering
+as folklore. A ready-made spreadsheet implementing the model ships in
+[`templates/`](templates/).
+
 ## Principles
 
 - **Use case before technology.** Risk lives in what the AI is *for* and whom it affects, not in the model name.
@@ -45,7 +69,7 @@ The framework is not an AI gateway, not a model evaluation platform, and not a s
 
 ## Why now
 
-The EU AI Act's obligations are phasing in, AI inventories are becoming a standard auditor and regulator request, and agentic AI is multiplying the number of components an organization runs faster than any spreadsheet can track. Commercial governance platforms exist, but they are closed, expensive, and each maps the world its own way; the one near-complete open alternative is source-available under a licence that charges organizations to use it. A genuinely open framework — free to adopt, free to inspect, free to extend — is the missing piece.
+The EU AI Act's obligations are phasing in, AI inventories are becoming a standard auditor and regulator request, and agentic AI is multiplying the number of components an organization runs faster than any spreadsheet can track. Commercial governance platforms exist, but they are closed, expensive, and each maps the world its own way; the one near-complete open alternative is source-available under a license that charges organizations to use it. A genuinely open framework — free to adopt, free to inspect, free to extend — is the missing piece.
 
 ## Roadmap
 

@@ -1,0 +1,16 @@
+{
+  "id": "UC-0001",
+  "title": "Summarize customer support calls",
+  "owner": "Support Operations Lead",
+  "surface": "employee-saas",
+  "data_classes": ["confidential", "personal"],
+  "countries": ["US"],
+  "risk_tier": {"eu_ai_act": "limited", "lane": "yellow"},
+  "approved_tools": [{"name": "Approved meeting assistant", "version": "pinned", "data_limit": "no training use, 30-day retention"}],
+  "controls": ["SSO", "DLP", "retention policy", "human review of summaries"],
+  "oversight": "human-on-the-loop",
+  "status": "approved",
+  "review_date": "2027-06-30",
+  "ai_bom": [{"type": "model", "provider": "vendor", "version": "pinned"}],
+  "discovery": "declared+discovered"
+}
